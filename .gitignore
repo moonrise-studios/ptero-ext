@@ -1,0 +1,6 @@
+.DS_Store
+/.panel/
+node_modules/
+dist/
+/artifacts/
+*.pteroext

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-panel-alerts",
+  "name": "Moonrise Panel Alerts",
+  "version": "1.0.0",
+  "description": "Publish maintenance notices and other alerts as banners across the Panel.",
+  "author": "Moonrise Studios",
+  "icon": "megaphone",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0",
+    "php": "^8.3"
+  },
+  "provider": "MoonrisePanelAlerts\\PanelAlertsProvider",
+  "autoload": {
+    "MoonrisePanelAlerts\\": "src/backend"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "screens": [
+      {
+        "id": "alerts",
+        "area": "admin",
+        "path": "moonrise-panel-alerts",
+        "nav": {
+          "label": "Panel Alerts",
+          "icon": "megaphone"
+        }
+      }
+    ]
+  }
+}
