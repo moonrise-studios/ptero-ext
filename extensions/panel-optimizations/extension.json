@@ -1,0 +1,21 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-no-page-fade",
+  "name": "Moonrise Panel Optimizations",
+  "version": "1.1.0",
+  "description": "Configure navigation and loading feedback for Pterodactyl Panel 2.0.",
+  "author": "Moonrise Studios",
+  "icon": "zap",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native"
+  },
+  "provider": "MoonrisePanelOptimizations\\Provider",
+  "autoload": {
+    "MoonrisePanelOptimizations\\": "src/backend"
+  }
+}

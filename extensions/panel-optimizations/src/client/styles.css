@@ -1,0 +1,10 @@
+:root[data-moonrise-disable-page-fade]::view-transition-group(root),
+:root[data-moonrise-disable-page-fade]::view-transition-old(root),
+:root[data-moonrise-disable-page-fade]::view-transition-new(root) {
+    animation: none;
+}
+
+/* Classic applies this shadow only to the page loading indicator, not resource meters. */
+:root[data-moonrise-instant-progress] .shadow-progress {
+    transition-property: none;
+}

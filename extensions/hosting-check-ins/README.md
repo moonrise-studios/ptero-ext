@@ -9,7 +9,7 @@ Ask the owner of a hosted container whether they still need it. Staff open check
 
 Check-ins are opened by staff while a server is accessible to its owner. A missing reply or a release response does not stop, suspend, or delete a container. If ownership changes, close the old check-in before opening one for the new owner.
 
-If enabling version 1.0.0 failed on MySQL or MariaDB, upload version 1.0.2 through **Admin → Extensions → Install**, confirm the replacement, then enable it. The updated migration can complete if the first attempt left the table in place.
+If enabling version 1.0.0 failed on MySQL or MariaDB, upload version 1.0.3 through **Admin → Extensions → Install**, confirm the replacement, then enable it. The updated migration can complete if the first attempt left the table in place.
 
 ## Package from source
 
@@ -17,6 +17,6 @@ Follow the [root build instructions](../../README.md#build-from-source). Build t
 
 ```sh
 php artisan p:extension:doctor /path/to/ptero-ext/extensions/hosting-check-ins
-php artisan p:extension:pack /path/to/ptero-ext/extensions/hosting-check-ins --output=/path/to/ptero-ext/artifacts/moonrise-hosting-check-ins-1.0.2.pteroext
-zip -j /path/to/ptero-ext/artifacts/moonrise-hosting-check-ins-1.0.2.pteroext /path/to/ptero-ext/LICENSE
+php artisan p:extension:pack /path/to/ptero-ext/extensions/hosting-check-ins --output=/path/to/ptero-ext/artifacts/moonrise-hosting-check-ins-1.0.3.pteroext
+zip -j /path/to/ptero-ext/artifacts/moonrise-hosting-check-ins-1.0.3.pteroext /path/to/ptero-ext/LICENSE
 ```

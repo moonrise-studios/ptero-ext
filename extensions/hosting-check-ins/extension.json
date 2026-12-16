@@ -2,7 +2,7 @@
   "$schema": "../../.panel/packages/sdk/manifest.schema.json",
   "id": "moonrise-hosting-check-ins",
   "name": "Moonrise Hosting Check-ins",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Ask hosted server owners whether they still need their containers.",
   "author": "Moonrise Studios",
   "icon": "clipboard-check",
