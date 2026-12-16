@@ -6,6 +6,9 @@ Each extension has its own manifest, version, and installable package.
 
 | Extension | What it does |
 | --- | --- |
+| [Moonrise Hosting Check-ins](extensions/hosting-check-ins/) | Ask hosted server owners whether they still need their containers. |
+| [Moonrise Resource Requests](extensions/resource-requests/) | Let server owners request changes to their assigned resources. |
+| [Moonrise Node Capacity](extensions/node-capacity/) | Compare RAM, disk, and port headroom across nodes. |
 | [Moonrise Panel Alerts](extensions/panel-alerts/) | Publish maintenance notices and other alerts as banners across the Panel. |
 
 ## Install an extension

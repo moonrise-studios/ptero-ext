@@ -1,0 +1,35 @@
+.mhc-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.mhc-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    overflow-wrap: anywhere;
+}
+
+.mhc-card label {
+    display: grid;
+    gap: 0.375rem;
+}
+
+.mhc-fields,
+.mhc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.mhc-fields label {
+    flex: 1 1 10rem;
+}
+
+.mhc-note {
+    white-space: pre-wrap;
+    color: var(--muted-foreground);
+}

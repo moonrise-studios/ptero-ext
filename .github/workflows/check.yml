@@ -19,3 +19,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      - name: Check PHP syntax
+        run: find extensions -name '*.php' -print0 | xargs -0 -n 1 php -l

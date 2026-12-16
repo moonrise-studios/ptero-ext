@@ -1,0 +1,45 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-hosting-check-ins",
+  "name": "Moonrise Hosting Check-ins",
+  "version": "1.0.2",
+  "description": "Ask hosted server owners whether they still need their containers.",
+  "author": "Moonrise Studios",
+  "icon": "clipboard-check",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0",
+    "php": "^8.3"
+  },
+  "provider": "MoonriseHostingCheckIns\\Provider",
+  "autoload": {
+    "MoonriseHostingCheckIns\\": "src/backend"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "screens": [
+      {
+        "id": "admin",
+        "area": "admin",
+        "path": "moonrise-hosting-check-ins",
+        "nav": {
+          "label": "Hosting Check-ins",
+          "icon": "clipboard-check"
+        }
+      },
+      {
+        "id": "owner",
+        "area": "server",
+        "path": "hosting-check-ins",
+        "when": {
+          "runtime": true
+        },
+        "nav": {
+          "label": "Hosting Check-ins",
+          "icon": "clipboard-check"
+        }
+      }
+    ]
+  }
+}

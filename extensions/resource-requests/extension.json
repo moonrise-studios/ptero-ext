@@ -1,0 +1,45 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-resource-requests",
+  "name": "Moonrise Resource Requests",
+  "version": "1.0.1",
+  "description": "Let server owners request changes to their assigned resources.",
+  "author": "Moonrise Studios",
+  "icon": "clipboard-list",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0",
+    "php": "^8.3"
+  },
+  "provider": "MoonriseResourceRequests\\Provider",
+  "autoload": {
+    "MoonriseResourceRequests\\": "src/backend"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "screens": [
+      {
+        "id": "admin",
+        "area": "admin",
+        "path": "moonrise-resource-requests",
+        "nav": {
+          "label": "Resource Requests",
+          "icon": "clipboard-list"
+        }
+      },
+      {
+        "id": "owner",
+        "area": "server",
+        "path": "resource-requests",
+        "when": {
+          "runtime": true
+        },
+        "nav": {
+          "label": "Resource Requests",
+          "icon": "clipboard-list"
+        }
+      }
+    ]
+  }
+}

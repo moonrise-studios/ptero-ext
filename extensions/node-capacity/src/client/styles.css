@@ -1,0 +1,55 @@
+.mnc-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--card-foreground);
+}
+
+.mnc-table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    text-align: start;
+}
+
+.mnc-table th,
+.mnc-table td {
+    padding: 0.75rem;
+    vertical-align: top;
+    text-align: start;
+}
+
+.mnc-table thead {
+    background: var(--muted);
+}
+
+.mnc-table tbody tr {
+    border-top: 1px solid var(--border);
+}
+
+.mnc-table a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.mnc-table meter {
+    display: block;
+    width: 100%;
+    margin-block: 0.25rem;
+    accent-color: var(--primary);
+}
+
+.mnc-muted,
+.mnc-exceeded {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.mnc-muted {
+    color: var(--muted-foreground);
+}
+
+.mnc-exceeded {
+    color: var(--destructive);
+}

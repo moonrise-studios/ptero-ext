@@ -1,0 +1,33 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-node-capacity",
+  "name": "Moonrise Node Capacity",
+  "version": "1.0.1",
+  "description": "Compare configured RAM, disk, and port headroom across Panel nodes.",
+  "author": "Moonrise Studios",
+  "icon": "gauge",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0",
+    "php": "^8.3"
+  },
+  "provider": "MoonriseNodeCapacity\\NodeCapacityProvider",
+  "autoload": {
+    "MoonriseNodeCapacity\\": "src/backend"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "screens": [
+      {
+        "id": "capacity",
+        "area": "admin",
+        "path": "moonrise-node-capacity",
+        "nav": {
+          "label": "Node Capacity",
+          "icon": "gauge"
+        }
+      }
+    ]
+  }
+}
