@@ -1,4 +1,4 @@
-name: Check extensions
+name: Check extensions and themes
 
 on: [push, pull_request]
 
@@ -17,7 +17,9 @@ jobs:
       - name: Fetch the Pterodactyl SDK
         run: git clone --depth 1 --branch v2.0.0 https://github.com/pterodactyl/panel.git .panel
       - run: npm ci
+      - run: npm run sdk:prepare
       - run: npm run typecheck
       - run: npm run build
+      - run: npm test
       - name: Check PHP syntax
-        run: find extensions -name '*.php' -print0 | xargs -0 -n 1 php -l
+        run: find extensions themes -name '*.php' -print0 | xargs -0 -n 1 php -l
