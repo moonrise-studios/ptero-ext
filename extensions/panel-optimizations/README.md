@@ -12,12 +12,10 @@ The extension retains the original No Page Fade ID so it can upgrade an existing
 
 The Panel SDK does not expose the router preload delay. Static asset caching is configured by the web server or proxy.
 
-## Package from source
+## Build and package
 
-Follow the [root build instructions](../../README.md#build-from-source), then run `npm run build --workspace moonrise-panel-optimizations`. From your configured Panel directory:
+Follow the [repository setup](../../README.md#build-from-source) and [packaging prerequisites](../../README.md#create-installable-packages), then run from the repository root.
 
 ```sh
-php artisan p:extension:doctor /path/to/ptero-ext/extensions/panel-optimizations
-php artisan p:extension:pack /path/to/ptero-ext/extensions/panel-optimizations --output=/path/to/ptero-ext/artifacts/moonrise-panel-optimizations-1.1.0.pteroext
-zip -j /path/to/ptero-ext/artifacts/moonrise-panel-optimizations-1.1.0.pteroext /path/to/ptero-ext/LICENSE
+npm run package -- moonrise-panel-optimizations
 ```

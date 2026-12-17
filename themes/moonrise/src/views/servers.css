@@ -1,0 +1,37 @@
+.mr-servers [data-ui='list-row'][data-part='status'] { display: none; }
+.mr-servers [data-ui='list-row'][data-part='root'] {
+    padding: clamp(1rem, 2vw, 1.65rem);
+    container-type: inline-size;
+}
+.mr-servers [data-ui='list-row'] + [data-ui='list-row'] { margin-top: .875rem; }
+.mr-server, .mr-details { display: grid; align-items: center; gap: .45rem; min-width: 0; overflow-wrap: anywhere; }
+.mr-server { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+.mr-details code, .mr-details p, .mr-usage { color: var(--muted-foreground); }
+.mr-details code { font: 400 .8rem/1.6 var(--font-mono); }
+.mr-details p { margin-top: .25rem; font-size: .88rem; }
+.mr-server-name, .mr-status, .mr-usage span { display: flex; align-items: center; gap: .45rem; }
+.mr-server-name { flex-wrap: wrap; column-gap: .85rem; font-size: 1.14rem; letter-spacing: -.02em; }
+.mr-status { font-size: .8rem; font-weight: 600; text-transform: capitalize; letter-spacing: normal; }
+:is(.mr-dot,.mr-status)[data-power] { color: var(--muted-foreground); }
+:is(.mr-dot,.mr-status)[data-power='running'] { color: var(--success); }
+:is(.mr-dot,.mr-status)[data-power='starting'], :is(.mr-dot,.mr-status)[data-power='stopping'], :is(.mr-dot,.mr-status)[data-power='maintenance'] { color: var(--warning); }
+:is(.mr-dot,.mr-status)[data-power='suspended'], :is(.mr-dot,.mr-status)[data-power='connection-error'] { color: var(--destructive); }
+.mr-dot, .mr-status::before { content: ''; width: .48rem; height: .48rem; border-radius: 50%; background: currentColor; flex: none; }
+.mr-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 2.4cqi, 2.25rem); }
+.mr-usage { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.mr-usage span { font-weight: 600; margin-bottom: .35rem; }
+.mr-usage strong { color: var(--foreground); font-size: .89rem; display: inline-block; }
+.mr-usage[data-alarm='warning'] { --meter: var(--warning); }
+.mr-usage[data-alarm='danger'] { --meter: var(--destructive); }
+.mr-usage[data-alarm] strong { color: var(--meter); }
+.mr-track { height: .26rem; border-radius: .2rem; background: var(--border); margin-top: .55rem; }
+.mr-track div { background: var(--meter, var(--primary)); height: 100%; border-radius: inherit; }
+@container (min-width: 51rem) {
+    .mr-server { grid-template-columns: minmax(0, 1fr) minmax(30rem, 58%); }
+}
+@container (max-width: 28rem) {
+    .mr-metrics { display: flex; flex-direction: column; gap: .9rem; }
+    .mr-usage { display: grid; grid-template-columns: auto 1fr; text-align: right; column-gap: .25rem; }
+    .mr-usage span { margin: 0; }
+    .mr-track { grid-column: 1 / -1; margin-top: .3rem; }
+}

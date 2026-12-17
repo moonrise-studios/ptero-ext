@@ -1,0 +1,59 @@
+.mr-console {
+    container-type: inline-size;
+    --layout-content-width: 90rem;
+    --layout-gutter: clamp(1rem, 3vw, 3rem);
+}
+.mr-console-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.mr-console-header:not(:first-child) { margin-top: 1.5rem; }
+.mr-console-header > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.mr-console-header > div:last-child { width: min(100%, 18rem); }
+.mr-console-header button { min-width: max-content; white-space: nowrap; }
+.mr-console-header p { color: var(--muted-foreground); margin-top: .5rem; }
+.mr-console-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.mr-terminal {
+    display: flex;
+    min-width: 0;
+    height: clamp(22rem, min(70dvh, 100dvh - 11rem), 52rem);
+    overflow: hidden;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius);
+    background-color: var(--terminal-background);
+    /* The command line shares the terminal background even in the light scheme. */
+    --foreground: var(--terminal-foreground);
+    --accent: #a0bcff;
+}
+.mr-terminal:focus-within { border-color: var(--accent); }
+.mr-terminal input[type='text'] {
+    color: var(--terminal-foreground);
+    border-top: 1px solid #46546c;
+    background: #1b2330;
+    min-height: 2.85rem;
+}
+.mr-terminal input[type='text']::placeholder { color: #aebbd0; }
+.mr-console-body .mr-stats { gap: .55rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.mr-stats [data-ui='stat'][data-part='root'] {
+    grid-column: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: none;
+    padding: .65rem .85rem;
+}
+.mr-stats [data-part='icon'] { display: flex; width: 2rem; height: 2rem; margin-right: .65rem; box-shadow: none; }
+.mr-stats [data-part='glyph'] { width: 1.1rem; height: 1.1rem; }
+.mr-stats [data-part='label'] { font-size: .8rem; color: var(--muted-foreground); }
+.mr-stats [data-part='value'] { height: auto; line-height: 1.5; font-size: .94rem; white-space: normal; overflow-wrap: anywhere; }
+@container (min-width: 60rem) {
+    .mr-console-body .mr-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mr-stats [data-ui='stat'][data-part='root']:first-child { grid-column: span 2; }
+}
+@media (max-width: 40rem) {
+    .mr-terminal { height: clamp(20rem, 100svh - 15rem, 42rem); }
+}

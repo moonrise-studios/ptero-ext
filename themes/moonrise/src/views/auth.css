@@ -1,0 +1,43 @@
+.mr-auth { min-height: 100dvh; display: flex; flex-direction: column; padding: 0 var(--layout-gutter); }
+.mr-auth > header, .mr-auth > footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding-block: 1.25rem;
+}
+.mr-auth > footer { border-top: 1px solid var(--border); font-size: .8rem; flex-wrap: wrap-reverse; }
+.mr-auth > footer a { color: var(--muted-foreground); text-decoration: none; }
+.mr-auth > footer a:hover { color: var(--primary); }
+.mr-auth-content {
+    width: min(100%, var(--layout-auth-width));
+    margin: auto;
+    padding-block: 3rem 5rem;
+}
+.mr-auth-form > p { line-height: 1.6; margin-top: 1rem; color: var(--muted-foreground); }
+.mr-auth-form form { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.3rem; }
+.mr-field { display: grid; gap: .5rem; }
+.mr-field label { color: var(--foreground); font-size: .9rem; font-weight: 600; }
+.mr-field input {
+    width: 100%;
+    min-height: 3rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 1rem;
+    border: 1px solid var(--input-border);
+    border-radius: .3rem;
+    padding: .65rem .85rem;
+}
+.mr-field input[aria-invalid='true'] { border-color: var(--destructive); }
+.mr-field input:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+.mr-field [role='alert'] { font-size: .85rem; color: var(--destructive); }
+.mr-auth-form form > button[type='submit'] { min-height: 3rem; width: 100%; font-size: 1rem; }
+.mr-auth-form form > :is(button[type='button'], a) {
+    align-self: center;
+    font-size: .9rem;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.mr-auth-form form > :is(button[type='button'], a):hover { text-decoration: underline; }

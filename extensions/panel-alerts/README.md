@@ -14,17 +14,15 @@ If the sidebar entry is missing after installation, reload the browser tab and c
 
 Only root administrators can manage alerts. Enabled messages are public and appear near the top of the dashboard, sign-in pages, and supported server, account, and admin pages. The most urgent banners appear first. Open pages refresh alerts about once a minute while visible.
 
-## Package from source
+## Build and package
 
-Follow the repository's [build instructions](../../README.md#build-from-source). From your configured Panel directory, run:
+Follow the [repository setup](../../README.md#build-from-source) and [packaging prerequisites](../../README.md#create-installable-packages), then run from the repository root.
 
 ```sh
-php artisan p:extension:doctor /path/to/ptero-ext/extensions/panel-alerts
-php artisan p:extension:pack /path/to/ptero-ext/extensions/panel-alerts --output=/path/to/ptero-ext/artifacts/moonrise-panel-alerts-1.0.0.pteroext
-zip -j /path/to/ptero-ext/artifacts/moonrise-panel-alerts-1.0.0.pteroext /path/to/ptero-ext/LICENSE
+npm run package -- moonrise-panel-alerts
 ```
 
-To install from the Panel host instead of uploading through the admin UI:
+To install the archive on the Panel host, run this command from the Panel directory.
 
 ```sh
 php artisan p:extension:install /path/to/moonrise-panel-alerts-1.0.0.pteroext --enable

@@ -2,6 +2,8 @@
 
 Ask the owner of a hosted container whether they still need it. Staff open check-ins as needed and review responses in the Panel.
 
+## Install and use
+
 1. Install and enable the package under **Admin → Extensions**, then reload your browser tab.
 2. Open **Admin → Hosting Check-ins**, select a server, and choose how many days the owner has to reply.
 3. The owner sees a prompt on their server console and can answer **Still needed** or **Ready to release** in the server's **Hosting Check-ins** tab.
@@ -11,12 +13,10 @@ Check-ins are opened by staff while a server is accessible to its owner. A missi
 
 If enabling version 1.0.0 failed on MySQL or MariaDB, upload version 1.0.3 through **Admin → Extensions → Install**, confirm the replacement, then enable it. The updated migration can complete if the first attempt left the table in place.
 
-## Package from source
+## Build and package
 
-Follow the [root build instructions](../../README.md#build-from-source). Build this workspace with `npm run build --workspace moonrise-hosting-check-ins`. From your configured Panel directory, run:
+Follow the [repository setup](../../README.md#build-from-source) and [packaging prerequisites](../../README.md#create-installable-packages), then run from the repository root.
 
 ```sh
-php artisan p:extension:doctor /path/to/ptero-ext/extensions/hosting-check-ins
-php artisan p:extension:pack /path/to/ptero-ext/extensions/hosting-check-ins --output=/path/to/ptero-ext/artifacts/moonrise-hosting-check-ins-1.0.3.pteroext
-zip -j /path/to/ptero-ext/artifacts/moonrise-hosting-check-ins-1.0.3.pteroext /path/to/ptero-ext/LICENSE
+npm run package -- moonrise-hosting-check-ins
 ```

@@ -28,15 +28,10 @@ The extension uses Pterodactyl's action wrappers and extension settings store. I
 
 ## Build and package
 
-Follow the [repository setup](../../README.md#build-from-source) for the v2.0.0 SDK. Run these commands from the repository root with a configured Panel checkout at `.panel`.
+Follow the [repository setup](../../README.md#build-from-source) and [packaging prerequisites](../../README.md#create-installable-packages), then run from the repository root.
 
 ```sh
-npm run typecheck --workspace moonrise-account-management
-npm run build --workspace moonrise-account-management
-src="$PWD/extensions/account-management"
-out="$PWD/artifacts/moonrise-account-management-1.0.0.pteroext"
-(cd .panel && php artisan p:extension:doctor "$src" && php artisan p:extension:pack "$src" --output="$out")
-zip -j "$out" LICENSE
+npm run package -- moonrise-account-management
 ```
 
 ## Verify

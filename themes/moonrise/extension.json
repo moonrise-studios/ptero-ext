@@ -1,0 +1,33 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-theme",
+  "type": "theme",
+  "name": "Moonrise Theme",
+  "version": "1.0.1",
+  "description": "Moonrise Studios styling, navigation and server dashboard for Pterodactyl.",
+  "author": "Moonrise Studios",
+  "icon": "palette",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0"
+  },
+  "ui": { "entry": "dist/client.js" },
+  "theme": {
+    "extends": "classic",
+    "stylesheet": "dist/theme.css",
+    "schemes": ["dark", "light"],
+    "settings": {
+      "logo": {
+        "type": "image",
+        "label": "Custom logo",
+        "help": "Use a square mark beside the panel name. Defaults to the panel logo or the Moonrise crescent.",
+        "token": "--brand-logo"
+      },
+      "docs": {
+        "type": "toggle",
+        "label": "Link to Moonrise documentation",
+        "default": true
+      }
+    }
+  }
+}

@@ -1,45 +1,61 @@
-# Moonrise Studios Pterodactyl Extensions
+# Moonrise for Pterodactyl
 
-We build and maintain these Pterodactyl Panel 2.0 extensions ourselves for the things we need at Moonrise Studios. We share them as open source in case other panel operators find them useful too.
+A theme and six extensions for **Pterodactyl Panel 2.0**. Install them independently or use them together. Each workspace produces a separate `.pteroext` package.
 
-Each extension has its own manifest, version, and installable package.
+[Install](#install) · [Build from source](#build-from-source) · [Contribute](CONTRIBUTING.md) · [Moonrise Servers user guides](https://docs.moonrise.gg/docs/moonrise-servers)
 
-| Extension | What it does |
-| --- | --- |
-| [Moonrise Account Management](extensions/account-management/) | Choose default names and a welcome greeting for new subusers, and optionally let them complete their profile. |
-| [Moonrise Panel Optimizations](extensions/panel-optimizations/) | Tune page fades, loading feedback, and background polling. |
-| [Moonrise Hosting Check-ins](extensions/hosting-check-ins/) | Ask hosted server owners whether they still need their containers. |
-| [Moonrise Resource Requests](extensions/resource-requests/) | Let server owners request changes to their assigned resources. |
-| [Moonrise Node Capacity](extensions/node-capacity/) | Compare RAM, disk, and port headroom across nodes. |
-| [Moonrise Panel Alerts](extensions/panel-alerts/) | Publish maintenance notices and other alerts as banners across the Panel. |
+## Moonrise Theme
 
-## Install an extension
+[Moonrise Theme](themes/moonrise/) brings the design of [Moonrise Docs](https://docs.moonrise.gg/) to the panel. It adds a left sidebar, server cards with resource limits, a larger console and a mobile menu. Users can switch between light, dark and device settings.
 
-Upload its `.pteroext` file under **Admin → Extensions → Install**, select **Enable after install**, then reload the Panel in your browser. Each extension's README explains where to find its controls.
+[![Moonrise dashboard with server status, addresses and resource usage](https://cdn.moonrise.gg/api/cdn/download/images/moonrise-servers-docs-dashboard.png)](themes/moonrise/)
+
+[Theme settings and console preview](themes/moonrise/) · [Build the theme](#build-from-source)
+
+## Extensions
+
+| Package | What it does | Where to start |
+| --- | --- | --- |
+| [Account Management](extensions/account-management/) | Set default names and a welcome greeting for invited users. Offer a one-time profile form. | Admin → Extensions → Account Management → Settings |
+| [Hosting Check-ins](extensions/hosting-check-ins/) | Ask owners if they still need a server and review their replies. | Admin → Hosting Check-ins |
+| [Node Capacity](extensions/node-capacity/) | Compare assigned memory, disk space and free ports across nodes. | Admin → Node Capacity |
+| [Panel Alerts](extensions/panel-alerts/) | Draft and publish maintenance notices across the panel and sign-in pages. | Admin → Panel Alerts |
+| [Panel Optimizations](extensions/panel-optimizations/) | Adjust page transitions, loading feedback and check-in polling. | Admin → Extensions → Panel Optimizations → Settings |
+| [Resource Requests](extensions/resource-requests/) | Let owners request more RAM, disk space or ports. Staff review requests and apply approved changes separately. | Server → Resource Requests |
+
+## Install
+
+1. Choose a package above or [build it from source](#build-from-source).
+2. In **Admin → Extensions → Install**, upload its `.pteroext` file and select **Enable after install**. For an update, check the installed ID and version before confirming replacement.
+3. Reload the panel. For Moonrise Theme, open **Admin → Themes** and select **Preview for me**. Choose **Activate** when you want everyone to use it.
+
+To switch back, activate **Classic** under **Admin → Themes**. The [theme guide](themes/moonrise/#switch-back-to-classic) includes the command-line recovery option.
 
 ## Build from source
 
-From the repository root, use Node.js 22.12 or newer and the SDK from Pterodactyl's stable 2.0.0 tag:
+Use Node.js 22.12 or newer and npm. From the repository root, fetch the Panel 2.0.0 SDK before installing workspace dependencies.
 
 ```sh
 git clone --depth 1 --branch v2.0.0 https://github.com/pterodactyl/panel.git .panel
 npm ci
-npm run typecheck
 npm run build
 ```
 
-To build just one extension, pass its workspace name:
+This creates each workspace’s `dist/` directory. To build just the theme, run `npm run build --workspace moonrise-theme`.
+
+### Create installable packages
+
+Packaging also needs the `zip` command and a configured Panel 2.0 checkout with PHP and Composer dependencies. The packaging script uses `.panel` by default. Set `PANEL_DIR` if your configured checkout is elsewhere.
 
 ```sh
-npm run build --workspace moonrise-panel-alerts
+npm run package -- moonrise-theme
+npm run package -- moonrise-panel-alerts
 ```
 
-Use a configured Pterodactyl 2.0 installation to run `p:extension:doctor` and `p:extension:pack` against the individual extension directory. See the extension's README for the exact commands.
+Run `npm run package` to package all seven workspaces. Each run typechecks and builds the selected packages, runs the panel’s extension doctor and writes versioned archives to `artifacts/`. Rebuilding a version replaces its local archive.
 
-## Add an extension
-
-Create a folder under `extensions/` with its own `extension.json`, `package.json`, and README. Use a unique extension ID and keep its source, migrations, and build output inside that folder. Give the workspace `build` and `typecheck` scripts so the root checks include it. Frontend workspaces can use the shared SDK at `file:../../.panel/packages/sdk`. Run `npm install` from the root to update the shared lockfile.
+See [Contributing](CONTRIBUTING.md) for SDK test setup, CI checks and the repository layout.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The theme bundles [Clarity City and Geist Mono](themes/moonrise/#fonts) under their own font licences.

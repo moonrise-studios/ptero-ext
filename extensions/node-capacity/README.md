@@ -12,12 +12,8 @@ Free ports are Panel allocation entries with no assigned server. Maintenance nod
 
 ## Build and package
 
-Follow the [root setup instructions](../../README.md#build-from-source), then run `npm run build --workspace moonrise-node-capacity`.
-
-From your configured Panel directory:
+Follow the [repository setup](../../README.md#build-from-source) and [packaging prerequisites](../../README.md#create-installable-packages), then run from the repository root.
 
 ```sh
-php artisan p:extension:doctor /path/to/ptero-ext/extensions/node-capacity
-php artisan p:extension:pack /path/to/ptero-ext/extensions/node-capacity --output=/path/to/ptero-ext/artifacts/moonrise-node-capacity-1.0.1.pteroext
-zip -j /path/to/ptero-ext/artifacts/moonrise-node-capacity-1.0.1.pteroext /path/to/ptero-ext/LICENSE
+npm run package -- moonrise-node-capacity
 ```

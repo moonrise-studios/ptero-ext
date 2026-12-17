@@ -2,14 +2,18 @@
   "name": "moonrise-ptero-ext",
   "private": true,
   "workspaces": [
-    "extensions/*"
+    "extensions/*",
+    "themes/*"
   ],
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
     "build": "npm run build --workspaces",
-    "typecheck": "npm run typecheck --workspaces"
+    "typecheck": "npm run typecheck --workspaces",
+    "sdk:prepare": "npm ci --prefix .panel && node .panel/packages/sdk/prepack.mjs",
+    "test": "npm run test --workspaces --if-present",
+    "package": "node scripts/package.mjs"
   },
   "license": "MIT"
 }
