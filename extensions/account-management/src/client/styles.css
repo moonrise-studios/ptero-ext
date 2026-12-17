@@ -1,0 +1,33 @@
+.mam-profile {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+
+.mam-profile h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.mam-profile p {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+}
+
+.mam-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.875rem;
+}
+
+.mam-fields label {
+    display: grid;
+    flex: 1 1 12rem;
+    min-width: 0;
+    gap: 0.375rem;
+}

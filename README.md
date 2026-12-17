@@ -6,6 +6,7 @@ Each extension has its own manifest, version, and installable package.
 
 | Extension | What it does |
 | --- | --- |
+| [Moonrise Account Management](extensions/account-management/) | Choose default names and a welcome greeting for new subusers, and optionally let them complete their profile. |
 | [Moonrise Panel Optimizations](extensions/panel-optimizations/) | Tune page fades, loading feedback, and background polling. |
 | [Moonrise Hosting Check-ins](extensions/hosting-check-ins/) | Ask hosted server owners whether they still need their containers. |
 | [Moonrise Resource Requests](extensions/resource-requests/) | Let server owners request changes to their assigned resources. |

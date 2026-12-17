@@ -1,0 +1,22 @@
+{
+  "$schema": "../../.panel/packages/sdk/manifest.schema.json",
+  "id": "moonrise-account-management",
+  "name": "Moonrise Account Management",
+  "version": "1.0.0",
+  "description": "Set default names, welcome text and a profile prompt for new server subusers.",
+  "author": "Moonrise Studios",
+  "icon": "user-round-pen",
+  "requires": {
+    "panel": "^2.0",
+    "sdk": "^2.0",
+    "php": "^8.3"
+  },
+  "provider": "MoonriseAccountManagement\\Provider",
+  "autoload": {
+    "MoonriseAccountManagement\\": "src/backend"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native"
+  }
+}
