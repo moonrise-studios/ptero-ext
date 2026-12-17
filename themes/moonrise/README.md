@@ -1,12 +1,12 @@
 # Moonrise Theme
 
-A Pterodactyl Panel 2.0 theme based on [Moonrise Docs](https://docs.moonrise.gg/). It extends Classic and ships the crescent mark, Clarity City and Geist Mono with the panel. The page titles use Georgia or the browser’s serif fallback.
+A Pterodactyl Panel 2.0 theme based on [Moonrise Docs](https://docs.moonrise.gg/). It extends Classic and includes the Moonrise crescent mark. The interface uses Clarity City for headings and body text, with Geist Mono for the console and code.
 
 ![Moonrise server console showing live output, power controls and the command field](https://cdn.moonrise.gg/api/cdn/download/images/moonrise-servers-docs-console.png)
 
 ## Install and preview
 
-1. Upload `moonrise-theme-1.0.1.pteroext` under **Admin → Extensions → Install** and enable it.
+1. Upload `moonrise-theme-1.0.2.pteroext` under **Admin → Extensions → Install** and enable it.
 2. Open **Admin → Themes** and choose **Preview for me** on Moonrise Theme.
 3. Check the dashboard, server console and your extension screens. Activate the theme to make it the panel default.
 

@@ -3,7 +3,7 @@
   "id": "moonrise-theme",
   "type": "theme",
   "name": "Moonrise Theme",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Moonrise Studios styling, navigation and server dashboard for Pterodactyl.",
   "author": "Moonrise Studios",
   "icon": "palette",
